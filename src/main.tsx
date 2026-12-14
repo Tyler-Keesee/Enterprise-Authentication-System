@@ -1,8 +1,6 @@
 // Add module declaration
 /// <reference types="node" />
 
-// Import polyfills correctly - ensure they're loaded first
-import 'buffer'; // Import the module first
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
@@ -11,21 +9,6 @@ import './App.css';
 import { AuthProvider } from './contexts/AuthContext';
 import './index.css'; // Tailwind CSS
 import './styles.css';
-
-// Import the global property definer utility
-import defineGlobalProperty from './internals/define-globalThis-property';
-
-// Ensure proper buffer and process globals for browser environment
-defineGlobalProperty('process', { env: {} });
-defineGlobalProperty('Buffer', Buffer || {});
-
-console.log('Enterprise Authentication System starting...');
-
-// Simple initialization for window objects
-if (typeof window !== 'undefined') {
-  // @ts-ignore - Simple shim for process
-  window.process = { env: { NODE_ENV: 'production' } };
-}
 
 // Track if app has rendered
 let hasRendered = false;
