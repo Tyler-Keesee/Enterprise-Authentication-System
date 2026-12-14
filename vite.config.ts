@@ -27,13 +27,4 @@ export default defineConfig({
       },
     },
   },
-  resolve: {
-    alias: {
-      process: "process/browser",
-    },
-  },
-  define: {
-    "process.env": {},
-    global: "globalThis",
-  },
 });
